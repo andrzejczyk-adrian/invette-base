@@ -1,0 +1,42 @@
+# invette-base — gitignore
+
+# Credentials / env (NEVER commit!)
+.env
+.env.local
+*.secret
+.credentials.json
+
+# MCP config (per-instalacja, zawiera env vars)
+.mcp.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# uv
+uv.lock
+
+# Cache / dane sesji
+~/.invette/cache.db
+reports/*
+!reports/.gitkeep
+
+# Generowane przez Claude Code
+.claude/skills/
+.claude/commands/
+.claude/settings.local.json
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

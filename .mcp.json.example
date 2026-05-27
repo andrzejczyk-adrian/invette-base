@@ -1,0 +1,25 @@
+{
+  "_comment": "Template dla .mcp.json — skopiuj do .mcp.json (setup.ps1 to robi automatycznie).",
+  "_note_google_ads": "Google Ads NIE jest dostarczany przez MCP — invette używa Python google-ads SDK przez `invette query` lub `from invette import connect`.",
+  "mcpServers": {
+    "ga4-admin": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-server-ga4-admin"],
+      "env": {},
+      "description": "GA4 Admin API - listy stream, conversion events, account access, BigQuery linking. Wymagane przez BDOS_ITSL skille (ITSL_Setup sekcja 3C, ITSL_Consent)."
+    },
+    "ga4-data": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-server-ga4-data"],
+      "env": {},
+      "description": "GA4 Data API - Realtime Reports, Run Reports, raw-data queries. Wymagane przez BDOS_ITSL (ITSL_DataQuality, ITSL_Funnel, ITSL_Analysis)."
+    },
+    "gtm": {
+      "command": "npx",
+      "args": ["-y", "@anthropic-ai/mcp-server-gtm"],
+      "env": {},
+      "description": "Google Tag Manager API - kontenery, tagi, reguly, consent settings. Wymagane przez BDOS_ITSL (ITSL_Tracking, ITSL_Consent, ITSL_Setup sekcje 3A/3B)."
+    }
+  },
+  "_alternative": "Jeśli nie używasz BDOS_ITSL, możesz usunąć powyższe MCP servers. Python integrations (invette.integrations.ga4/gtm/sheets) działają niezależnie od MCP."
+}

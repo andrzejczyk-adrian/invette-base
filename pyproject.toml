@@ -1,0 +1,68 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "invette"
+version = "0.1.0"
+description = "Minimal Claude Code shell for Invette MarTech audit addons — read-only Google Ads / GA4 / GTM / Sheets"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.12"
+authors = [
+    {name = "Adrian Andrzejczyk", email = "hello@andrzejczyk.com.pl"},
+]
+keywords = ["google-ads", "ga4", "gtm", "audit", "martech", "claude-code"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Other Audience",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "google-ads>=25.0.0,<30.0.0",
+    "google-api-python-client>=2.0.0,<3.0.0",
+    "google-auth-oauthlib>=1.0.0,<2.0.0",
+    "google-analytics-data>=0.18.0,<1.0.0",
+    "google-analytics-admin>=0.22.0,<1.0.0",
+    "typer>=0.12.0,<1.0.0",
+    "pydantic>=2.0.0,<3.0.0",
+    "pyyaml>=6.0,<7.0",
+    "rich>=13.0.0,<14.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<9.0.0",
+    "pytest-mock>=3.0.0,<4.0.0",
+    "ruff>=0.5.0,<1.0.0",
+]
+
+[project.scripts]
+invette = "invette.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/andrzejczyk-adrian/invette-base"
+Repository = "https://github.com/andrzejczyk-adrian/invette-base.git"
+Issues = "https://github.com/andrzejczyk-adrian/invette-base/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["invette"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "invette/",
+    "README.md",
+    "LICENSE",
+    "VERSION",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+ignore = ["E501"]

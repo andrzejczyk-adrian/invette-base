@@ -1,0 +1,4 @@
+# Marker file dla addonów BDOS_ITSL i innych Invette addonów.
+# Obecność tego pliku oznacza: ten katalog to invette-base (lub kompatybilny).
+# Addon install scripts powinny akceptować ten marker jako alternatywę dla bdos/updater.py.
+invette_base_version=0.1.0
